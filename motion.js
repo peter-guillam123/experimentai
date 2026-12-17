@@ -1,5 +1,5 @@
-/* motion.js, third edition. Four small jobs:
-   the running head, the replay of the bands on each visit,
+/* motion.js, third edition. Small jobs only:
+   tidy line breaks, the running head, the replay of the bands on each visit,
    the colour scheme key (C), and nothing else that moves. */
 (() => {
   const root = document.documentElement;
@@ -24,6 +24,23 @@
     note.textContent = 'Colour scheme: ' + next;
     clearTimeout(hide);
     hide = setTimeout(() => { note.textContent = ''; }, 1600);
+  });
+
+  /* Line breaks. No heading line ends on a small word (a, the, of), and no
+     paragraph ends with one word on its own: both are tied to a neighbour. */
+  const NB = '\u00a0';
+  const texts = (el) => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), out = [];
+    while (w.nextNode()) out.push(w.currentNode);
+    return out;
+  };
+  document.querySelectorAll('.slide h1, .slide h2, .slide h3').forEach((h) => texts(h).forEach((n) => {
+    n.data = n.data.replace(/\b(a|an|the|of|to|in|on|at|and|or) (?=\S)/gi, '$1' + NB);
+  }));
+  document.querySelectorAll('.slide p, .slide q, .slide td, .slide dd, .slide blockquote').forEach((p) => {
+    if (p.querySelector('q') || p.textContent.trim().split(/\s+/).length < 4) return;
+    const last = texts(p).filter((n) => n.data.trim()).pop();
+    if (last) last.data = last.data.replace(/ (\S+)\s*$/, NB + '$1');
   });
 
   if (!root.classList.contains('staged')) return;   // reading view needs no more

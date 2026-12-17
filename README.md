@@ -1,0 +1,24 @@
+# Best practice for AI experimentation
+
+A deck for Guardian desks on trying AI tools for three months, on real work,
+without publishing what they make. It is a skeleton: two slides wait for
+examples from our own work.
+
+It also tests a new look for the Guardian deck template.
+
+## Presenting it
+
+Arrow keys or space to move, R to go back to the start, C to change the
+colour scheme, G to show the grid, Cmd-P to save a PDF. The fonts load from
+Guardian servers, so it needs a network connection.
+
+On a phone it becomes a page to scroll.
+
+To run it on your own machine:
+
+```bash
+python3 -m http.server 8821
+```
+
+The diary of changes is in `about.html`. The rules for building slides are in
+`CLAUDE.md`.

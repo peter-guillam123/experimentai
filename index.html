@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-scheme="orange">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best practice for AI experimentation</title>
+<meta name="description" content="A three-month way for a desk to try AI tools on real work without publishing what they make.">
+<link rel="preconnect" href="https://assets.guim.co.uk" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Big screens get slides. Phones get the same deck as a page to scroll.
+  (() => {
+    const root = document.documentElement;
+    const wanted = new URLSearchParams(location.search).get('scheme');
+    if (/^(blue|red|green|orange|plum|yellow|dark)$/.test(wanted)) root.dataset.scheme = wanted;
+    if (!matchMedia('(max-width: 760px), (max-height: 480px)').matches) root.classList.add('staged');
+  })();
+</script>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080" data-name="AI experimentation">
+
+  <section class="slide field cover" data-label="Cover">
+    <h1 class="title">Best practice<br> for AI<br> experimentation</h1>
+    <p class="sell">A three-month trial for a desk. Use AI tools on real work, publish nothing they make, then write down what you learned.</p>
+    <div class="bands" style="--to: 78%" aria-hidden="true"><i>Your work, made as usual</i><i class="ai-band">The AI’s version, never published</i></div>
+  </section>
+
+  <section class="slide" data-label="How it works">
+    <h2 class="hed">How it works</h2>
+    <div class="main">
+      <div class="cols big">
+        <div>
+          <h3>The three months</h3>
+          <p>Do your normal work. Alongside it, set AI tools the same tasks. Compare the two, then turn what you learned into policy.</p>
+        </div>
+        <div>
+          <h3>The whole job</h3>
+          <p>Ask for an entire project in one broad prompt, to see what the tools can do and where they fall down.</p>
+        </div>
+        <div>
+          <h3>One task</h3>
+          <p>Hand over one small piece of the project, in ways you can watch and check.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== The three months ===== -->
+
+  <section class="slide field opener" data-section="The three months" data-label="Opener: the three months">
+    <h2 class="title">The three<br> months</h2>
+    <div class="top">
+      <p class="sell">Your desk carries on as usual. The AI works on the same project, on the side.</p>
+      <div class="bands" aria-hidden="true"><i></i><i class="ai-band"></i></div>
+    </div>
+  </section>
+
+  <section class="slide" data-section="The three months" data-label="Two versions of the same work">
+    <h2 class="hed">Two versions of the same work</h2>
+    <div class="main">
+      <div class="tracks">
+        <span class="month">Month one</span><span class="month">Month two</span><span class="month">Month three</span><span class="month">Then</span>
+        <div class="track"><div class="run">The desk makes the project the way it does now</div></div>
+        <div class="end">Published</div>
+        <div class="gap"><span>Compare</span><span>Compare</span><span>Compare</span></div>
+        <div></div>
+        <div class="track is-ai"><div class="run">AI tools are set the same tasks, by the same people</div></div>
+        <div class="end ai">Never published</div>
+      </div>
+      <div class="cols" style="margin-top: 52px">
+        <div><h3>What you publish</h3><p>Made by the desk, with the process you already trust. Nothing about it changes.</p></div>
+        <div><h3>What you don’t</h3><p>The AI’s attempts, made as the project goes along. They stay on the desk.</p></div>
+        <div><h3>What you gain</h3><p>Two versions of everything, so you can judge the tools against work you know.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-section="The three months" data-label="Take a real project">
+    <div class="side">
+      <div>
+        <h2 class="hed">Take a real project</h2>
+        <p class="sell">Say you’re visualising casualties in the war in Ukraine. You build it as you would now. On the side, you set the AI each part of the job.</p>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th scope="col" style="width: 17%">The job</th><th scope="col" style="width: 37%">The desk</th><th scope="col" class="ai">What you ask the AI</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sources</th><td data-col="The desk">Agree which counts to trust, and why</td><td class="ask" data-col="What you ask the AI">“Which public sources count casualties, and how do their methods differ?”</td></tr>
+            <tr><th scope="row">Data</th><td data-col="The desk">Pull the figures together and check them</td><td class="ask" data-col="What you ask the AI">“Build a table of the figures, with a source for each one.”</td></tr>
+            <tr><th scope="row">Design</th><td data-col="The desk">Find a form that’s clear and humane</td><td class="ask" data-col="What you ask the AI">“Suggest five ways to show this, and say what each would hide.”</td></tr>
+            <tr><th scope="row">Words</th><td data-col="The desk">Write and edit the text</td><td class="ask" data-col="What you ask the AI">“Draft the headings, the labels and a note on method.”</td></tr>
+            <tr><th scope="row">Checks</th><td data-col="The desk">Verify it all, and get it read</td><td class="ask" data-col="What you ask the AI">“Check every figure on this page against its source.”</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-section="The three months" data-label="Put them side by side">
+    <div class="side">
+      <div>
+        <h2 class="hed">Then put them side by side</h2>
+        <p class="sell">Your finished piece is the best test you have. You know the subject, and you know what it took.</p>
+      </div>
+      <ul class="ledger">
+        <li><h3>What did it get right?</h3><p>And would you have known, without your own version to hand?</p></li>
+        <li><h3>What did it miss, or make up?</h3><p>Keep a list, and look for faults that come back.</p></li>
+        <li><h3>What did it try that you hadn’t?</h3><p>An odd idea may be worth more to you than a correct answer.</p></li>
+        <li><h3>How long did the checking take?</h3><p>If it took longer than doing the job, that’s a finding too.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-section="The three months" data-label="Five rules for the trial">
+    <div class="side">
+      <div>
+        <h2 class="hed">Five rules for the trial</h2>
+      </div>
+      <ol class="ledger numbered">
+        <li><h3>Publish none of it</h3><p>Nothing the AI makes reaches readers during the trial, in whole or in part.</p></li>
+        <li><h3>Our guidelines still apply</h3><p>The trial works inside them. It doesn’t suspend them.</p></li>
+        <li><h3>Public material only</h3><p>Nothing unpublished, confidential or from a source goes into a tool.</p></li>
+        <li><h3>Use real work</h3><p>A project you’re making now will teach you more than an exercise.</p></li>
+        <li><h3>Keep everything</h3><p>Save each prompt, what came back and what you made of it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="slide" data-section="The three months" data-label="What you learned becomes policy">
+    <h2 class="hed">What you learned becomes policy</h2>
+    <p class="sell wide">After three months, gather everyone’s notes and decide what the desk does from now on.</p>
+    <div class="main">
+      <table class="roomy">
+        <thead><tr><th scope="col" style="width: 33%">Ask the desk</th><th scope="col" style="width: 37%">Listen for</th><th scope="col" class="ai">Write down</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">How did it work?</th><td data-col="Listen for">Which tools and prompts did the job, and which let you down</td><td data-col="Write down">A shared set of prompts that people have tested</td></tr>
+          <tr><th scope="row">What was useful?</th><td data-col="Listen for">The things people would miss if you took them away</td><td data-col="Write down">A list of uses the desk agrees on, and ones it has ruled out</td></tr>
+          <tr><th scope="row">What rules are missing?</th><td data-col="Listen for">Moments when our existing guidelines didn’t cover what you ran into</td><td data-col="Write down"><strong>New guidelines, beyond the ones we have</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- EXAMPLE SLOT: replace each .slot's contents with <img src="images/…" alt="…"> or delete the slide -->
+  <section class="slide" data-section="The three months" data-label="Example to come: side by side">
+    <h2 class="hed">[Example: the same work, twice]</h2>
+    <div class="main top">
+      <div class="slots">
+        <div class="slot"><h3>What we published</h3><p class="note">Screenshot to come</p></div>
+        <div class="slot"><h3 class="ai">What the AI made</h3><p class="note">Screenshot to come</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== The whole job ===== -->
+
+  <section class="slide field opener" data-section="The whole job" data-label="Opener: the whole job">
+    <h2 class="title">The whole<br> job</h2>
+    <div class="top">
+      <p class="sell">Ask for the entire project in one broad prompt. Nobody expects to trust the result. You’re finding out what the tool can do.</p>
+      <div class="bands" aria-hidden="true"><i></i><i class="ai-band"></i></div>
+    </div>
+  </section>
+
+  <section class="slide" data-section="The whole job" data-label="Start with one broad prompt">
+    <h2 class="hed">Start with one broad prompt</h2>
+    <div class="main">
+      <blockquote class="prompt">“Build an interactive visualisation of casualties in the war in Ukraine, from February 2022 to now, for Guardian readers. Find the best public sources, gather the figures, decide how to show them and write the words around them. Give me a working page I can open in a browser.”</blockquote>
+      <div class="cols" style="margin-top: 76px">
+        <div><h3>See what it can do</h3><p>Some of it will probably be better than you expect.</p></div>
+        <div><h3>See where it falls down</h3><p>Wrong figures, weak sources, a tone that doesn’t suit the subject.</p></div>
+        <div><h3>See what you left out</h3><p>Each failure shows you something to put in the next prompt.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-section="The whole job" data-label="Then add guardrails">
+    <div class="side">
+      <div>
+        <h2 class="hed">Then add guard&shy;rails</h2>
+        <p class="sell">Lines to put in every prompt. They keep the work on course, and let you check it afterwards.</p>
+      </div>
+      <ul class="ledger quotes">
+        <li><q>Cite a source for every figure and claim, with a link.</q><div><h3>You can check it</h3></div></li>
+        <li><q>When you finish, have a separate agent check every fact against its source, and list what it can’t confirm.</q><div><h3>It checks first</h3><p>You still check after.</p></div></li>
+        <li><q>Write a second document that records each step you took.</q><div><h3>You can see how it got there</h3></div></li>
+        <li><q>In it, raise any open questions, and every choice you made on taste or presentation.</q><div><h3>The decisions come back to you</h3></div></li>
+        <li><q>If sources disagree or a figure is missing, say so. Don’t fill the gap.</q><div><h3>The holes stay visible</h3></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide" data-section="The whole job" data-label="Ask for the paperwork">
+    <h2 class="hed">Ask for the paperwork</h2>
+    <p class="sell wide">With those lines in, you get three things back. The second and third let you audit the first.</p>
+    <div class="main top">
+      <div class="sheets">
+        <div class="sheet">
+          <h3>The piece</h3>
+          <p>A working page, with a source beside every figure.</p>
+        </div>
+        <div class="sheet">
+          <h3>The fact check</h3>
+          <p>Each claim, its source, and whether the two match.</p>
+          <p>What it couldn’t confirm goes at the top.</p>
+        </div>
+        <div class="sheet">
+          <h3>The record</h3>
+          <dl>
+            <div><dt>Step</dt><dd>Compared the public counts. Kept the ones that publish their method.</dd></div>
+            <div><dt>Open question</dt><dd>Some sources count the wounded as casualties and some don’t. Which do you want?</dd></div>
+            <div><dt>Taste</dt><dd>I used one dot for each person. It may feel cold. A plain number is the alternative.</dd></div>
+            <div><dt>Presentation</dt><dd>The chart starts in February 2022. Starting in 2014 would tell a different story.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="note" style="margin-top: 16px">The entries in the record are made up, to show the idea. A real one can be wrong too, so spot check it.</p>
+    </div>
+  </section>
+
+  <section class="slide field" data-section="The whole job" data-label="It's also a way to think">
+    <h2 class="hed">It’s also a way to think</h2>
+    <p class="sell">You may throw all of it away. It can still open up a project, before you’ve committed to anything.</p>
+    <div class="main">
+      <div class="cols big">
+        <div><h3>Brainstorm</h3><q>Give me ten ways to tell this story, including three you think I’d reject.</q></div>
+        <div><h3>Prototype</h3><q>Build rough working versions of the best three, so we can click through them.</q></div>
+        <div><h3>Pick holes</h3><q>Here’s our plan. What would a sceptical reader ask that we haven’t answered?</q></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-section="The whole job" data-label="Example to come: a whole-job prompt">
+    <h2 class="hed">[Example: a whole job]</h2>
+    <div class="main top">
+      <div class="slots wide">
+        <div class="slot"><h3 class="ai">What came back</h3><p class="note">Screenshot to come</p></div>
+        <div class="slot"><h3>What we learned</h3><p class="note">What surprised us, what was wrong, and what we added to the prompt</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== One task ===== -->
+
+  <section class="slide field opener" data-section="One task" data-label="Opener: one task">
+    <h2 class="title">One<br> task</h2>
+    <div class="top">
+      <p class="sell">Pick a small piece of the project and hand over only that. It’s easier to watch, easier to check, and closer to how you’d really work.</p>
+      <div class="bands" style="--from: 38%; --to: 56%" aria-hidden="true"><i></i><i class="ai-band"></i></div>
+    </div>
+  </section>
+
+  <section class="slide" data-section="One task" data-label="Pick one piece of the job">
+    <h2 class="hed">Pick one piece of the job</h2>
+    <div class="main">
+      <div class="side" style="flex: none; grid-template-columns: 5fr 7fr">
+        <ul class="pieces">
+          <li>Agree the sources</li>
+          <li class="picked">Pull together the data for one chart</li>
+          <li>Design the page</li>
+          <li>Write the words</li>
+          <li>Check everything</li>
+        </ul>
+        <div>
+          <blockquote class="prompt mid">“From the three reports attached, pull out the monthly casualty figures and put them in one table for a chart. One row for each month. <u>Give the source and page number for every figure.</u> <u>If a month has no figure, leave it blank and tell me.</u> <u>List anything you weren’t sure about.</u>”</blockquote>
+          <p class="note" style="margin-top: 32px">Underlined: the same guardrails, cut down for a smaller job.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-section="One task" data-label="Ask for it three ways">
+    <h2 class="hed">Ask for it three ways</h2>
+    <div class="main">
+      <table>
+        <thead><tr><th scope="col" style="width: 19%"></th><th scope="col" class="ai" style="width: 35%">You ask</th><th scope="col" style="width: 20%">You get</th><th scope="col">You check</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Do it for me</th><td class="ask" data-col="You ask">“Put the monthly figures in a table, with a source for each.”</td><td data-col="You get">A finished table</td><td data-col="You check">Every row, against its source</td></tr>
+          <tr><th scope="row">Show me how</th><td class="ask" data-col="You ask">“Write a script that pulls the figures out, and explain each step in plain English.”</td><td data-col="You get">A method you can run again</td><td data-col="You check">The method, then a sample of the rows</td></tr>
+          <tr><th scope="row">Check mine</th><td class="ask" data-col="You ask">“Here’s the table I made. Compare it with the reports and list anything that doesn’t match.”</td><td data-col="You get">A list of queries</td><td data-col="You check">Each query, knowing it may have missed some</td></tr>
+        </tbody>
+      </table>
+      <p class="sell">Same task, same reports. What changes is how much you can see, and how much you control.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-section="One task" data-label="Which would you use again?">
+    <h2 class="hed">Which would you use again?</h2>
+    <p class="sell">This is where a trial starts to become a way of working. Four questions for each task.</p>
+    <div class="main">
+      <div class="cols">
+        <div><h3>Can you see what it did?</h3><p>You should be able to follow it from the source to the result.</p></div>
+        <div><h3>Is checking quicker than doing?</h3><p>Time it. Include the fixing.</p></div>
+        <div><h3>Does it work twice?</h3><p>Try it next week, on different material, with someone else typing.</p></div>
+        <div><h3>Could you explain it to a reader?</h3><p>If that feels awkward, work out why before you go on.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-section="One task" data-label="Do both">
+    <h2 class="hed">Do both</h2>
+    <div class="main">
+      <table class="roomy">
+        <thead><tr><th scope="col" style="width: 22%"></th><th scope="col" style="width: 39%">The whole job</th><th scope="col">One task</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Good for</th><td data-col="The whole job">Finding the limits, and finding ideas</td><td data-col="One task">Everyday work</td></tr>
+          <tr><th scope="row">What you learn</th><td data-col="The whole job">What the tools can and can’t do</td><td data-col="One task">Where they might fit in how you work</td></tr>
+          <tr><th scope="row">How you check</th><td data-col="The whole job">Slowly, against your own finished piece</td><td data-col="One task">Step by step, as it happens</td></tr>
+          <tr><th scope="row">Where it leads</th><td data-col="The whole job">Better prompts, and approaches you hadn’t thought of</td><td data-col="One task">Something the desk could adopt</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="slide" data-section="To begin" data-label="To begin">
+    <div class="side">
+      <div>
+        <h2 class="hed">To begin, you need</h2>
+        <p class="note" style="margin-top: 32px"><a href="about.html">About this deck</a></p>
+      </div>
+      <ul class="ledger">
+        <li><h3>A project</h3><p>One you’re about to start, and would make anyway.</p></li>
+        <li><h3>Two or three people</h3><p>They run the AI side, and do some of the real work too.</p></li>
+        <li><h3>Half an hour a week</h3><p>Enough to compare the two versions while it’s fresh.</p></li>
+        <li><h3>One shared folder</h3><p>For prompts, outputs and notes.</p></li>
+        <li><h3>A date in three months</h3><p>In the diary now, to write up what you learned.</p></li>
+      </ul>
+    </div>
+  </section>
+
+</deck-stage>
+
+<script>if (document.documentElement.classList.contains('staged')) document.write('<script src="deck-stage.js"><\/script><script src="grid-overlay.js" defer><\/script>');</script>
+<script src="motion.js"></script>
+</body>
+</html>

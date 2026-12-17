@@ -4,7 +4,8 @@ A deck for Guardian desks on trying AI tools for three months, on real work,
 without publishing what they make. It is a skeleton: two slides wait for
 examples from our own work.
 
-It also tests a new look for the Guardian deck template.
+It also tests a new look, probably an alternative to the Guardian deck
+template rather than a replacement.
 
 ## Presenting it
 
@@ -18,6 +19,12 @@ To run it on your own machine:
 
 ```bash
 python3 -m http.server 8821
+```
+
+After changing any words or layout, check the spacing:
+
+```bash
+python3 tools/check_type.py
 ```
 
 The diary of changes is in `about.html`. The rules for building slides are in

@@ -2,14 +2,16 @@
 
 A slide deck, and the trial run of the third edition of the Guardian deck kit.
 
+Status: probably an alternative to the existing deck template, not a replacement (Chris,
+17 December 2026).
+
 Audience: desk heads and their desks (internal)
 Voice: Chris's voice, plain and editorial, following the global house style
 Design: Guardian (deck kit, third edition: the newspaper page)
 
 - Not published. No GitHub repo yet. Ask before creating one.
-- The kit that earlier decks use is untouched. If Chris approves this look,
-  move `styles.css`, `motion.js` and these rules into the
-  `guardian-deck-template` repo.
+- The template that earlier decks use is untouched, and stays the default.
+  Use this kit only when Chris asks for the newspaper look.
 
 ## Files
 
@@ -17,6 +19,7 @@ Design: Guardian (deck kit, third edition: the newspaper page)
 - `styles.css`: the whole design, including the colour schemes.
 - `motion.js`: the running head, the bands, the colour scheme key.
 - `deck-stage.js`, `grid-overlay.js`: carried over from the second edition. Never edit.
+- `tools/check_type.py`: the spacing check.
 - `about.html`: what this is, and the diary. Update it with each real change.
 
 ## The look
@@ -35,6 +38,36 @@ Design: Guardian (deck kit, third edition: the newspaper page)
 6. The smallest type is 23px, in the running head. Body text is 32px or more
    on most slides.
 
+## Spacing and line breaks
+
+Run `python3 tools/check_type.py` after any change to words, sizes or layout.
+It measures the letters themselves, on slides and on two sizes of phone, and
+must report no faults. Add `--shots <folder>` to save every slide, then look
+at them as well: it can't judge whether a slide is ugly.
+
+1. **Lines never touch.** Headings use `--lead` for line spacing. Don't set a
+   tighter one on a single slide. If a p still hits a letter below, change
+   the line break.
+2. **Letters never touch.** Headings use `--track`. Openers may go to
+   -0.02em, nothing tighter.
+3. **Openers are one line.** All openers share one size, set by the longest
+   ("The three months"). If a title won't fit, shorten it, or shrink all of them.
+4. **No stranded words.** No title line ends on a small word (a, the, of, to)
+   and no paragraph ends on one word. `motion.js` ties these together, so
+   don't add `<br>` or `&nbsp;` by hand, except on the cover.
+5. **One left edge.** All text starts on the 96px margin. Coloured blocks may
+   hang outside it so that the words inside still line up. Opening quote
+   marks hang outside too. No negative margins to nudge a big letter.
+6. **Text side by side shares a baseline.** Use `.ledger` or a table, which
+   do this. In `.cols`, text under the headings starts on one line even when
+   a heading runs to two, and the columns are equal.
+7. **Room under a title.** 30px before a standfirst, 44px on an opener,
+   measured from the line box. Nothing closer than 22px to a hanging p or j.
+8. **Clear of the foot.** No text below 1012px of 1080, where the controls
+   appear. Each row of a ledger keeps 18px above the next rule.
+9. **Fix the cause.** If a slide looks off, change the shared style or the
+   words. Don't add a one-off adjustment to that slide.
+
 ## Colour schemes
 
 blue, red, green, orange, plum, yellow, dark. Set `data-scheme` on `<html>`
@@ -47,7 +80,7 @@ all eleven colours, with 4.5:1 contrast for text on page, tint and field.
 - `.hed` title, `.sell` standfirst, `.main` body (sits at the foot of the
   slide; `.main.top` sits under the title).
 - `.side` headline in four columns, content in eight.
-- `.cols` two to four newspaper columns. `.ledger` ruled list, with
+- `.cols` two to four newspaper columns (add `.four` for four). `.ledger` ruled list, with
   `.numbered` or `.quotes`. A plain `<table>` is ruled; `.roomy` is larger.
   Give every `td` a `data-col`, which phones use as its label.
 - `.bands` takes `--from` and `--to` to show how much of a job the AI does.

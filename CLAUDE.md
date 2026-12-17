@@ -5,7 +5,8 @@ A slide deck, and the trial run of the third edition of the Guardian deck kit.
 Status: probably an alternative to the existing deck template, not a replacement (Chris,
 17 December 2026).
 
-Audience: desk heads and their desks (internal)
+Audience: visual journalists at the Guardian (internal). They have a very high
+bar for whether a graphic is useful.
 Voice: Chris's voice, plain and editorial, following the global house style
 Design: Guardian (deck kit, third edition: the newspaper page)
 
@@ -34,8 +35,13 @@ Design: Guardian (deck kit, third edition: the newspaper page)
    word reveals. Number a list only when the count or the order matters.
 4. Colour carries meaning. Black is the desk and the scheme colour is the AI (on full-colour slides, `--on-field` and `--field-ai`).
    Prompts are always in the AI colour.
-5. Only the bands move. Slides arrive complete.
-6. The smallest type is 23px, in the running head. Body text is 32px or more
+5. A graphic has to tell people something the words don't. If it only adds
+   interest, leave it out. Real work (screenshots, charts, two versions side by
+   side) beats any diagram of a process.
+6. Say a thing once. No slide that lists what later slides will say, and no
+   recap. Openers carry the argument for their section in two sentences or so.
+7. Only the cover bands move. Slides arrive complete.
+8. The smallest type is 23px, in the running head. Body text is 32px or more
    on most slides.
 
 ## Spacing and line breaks
@@ -81,9 +87,10 @@ all eleven colours, with 4.5:1 contrast for text on page, tint and field.
   slide; `.main.top` sits under the title).
 - `.side` headline in four columns, content in eight.
 - `.cols` two to four newspaper columns (add `.four` for four). `.ledger` ruled list, with
-  `.numbered` or `.quotes`. A plain `<table>` is ruled; `.roomy` is larger.
+  `.numbered`, `.quotes`, `.large` or `.plain` (headings only). A plain `<table>` is ruled; `.roomy` is larger.
   Give every `td` a `data-col`, which phones use as its label.
-- `.bands` takes `--from` and `--to` to show how much of a job the AI does.
+- `.bands` is the colour key on the cover. `.record` is a grid of labelled
+  notes. `.prompt.huge` fills a slide with one prompt.
 - `.slot` is a gap for a real example. Replace its contents with an `<img>`.
 - `data-section` puts a slide in the running head.
 - Phones, short windows and browsers without JavaScript get the deck as a

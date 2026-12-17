@@ -46,7 +46,7 @@ MEASURE = r'''(staged) => {
   const linesOf = (L) => { const g = []; L.forEach((x) => { const h = g.find((q) => Math.abs(q[0].base - x.base) < x.s * .4); h ? h.push(x) : g.push([x]); }); return g.sort((a, b) => a[0].base - b[0].base); };
   document.querySelectorAll('deck-stage > section').forEach((sec, i) => {
     const S = sec.getBoundingClientRect(), say = (k, el, d) => out.push(`${k.padEnd(10)}${String(i + 1).padStart(3)}  ${d}  "${el.textContent.trim().replace(/\s+/g, ' ').slice(0, 46)}"`);
-    const blocks = [...sec.querySelectorAll('h1,h2,h3,p,q,dd,dt,td,th,blockquote,.pieces li,.run,.end,.bands i,.month')].filter((e) => e.textContent.trim() && !e.querySelector('h3,p,q') && !e.closest('.folio') && (staged || !e.closest('thead')));
+    const blocks = [...sec.querySelectorAll('h1,h2,h3,p,q,dd,dt,td,th,blockquote,.bands p')].filter((e) => e.textContent.trim() && !e.querySelector('h3,p,q') && !e.closest('.folio') && (staged || !e.closest('thead')));
     blocks.forEach((el) => {
       const L = letters(el); if (!L.length) return;
       const lines = linesOf(L), size = L[0].s, title = el.matches('h1,h2,h3');
@@ -68,7 +68,7 @@ MEASURE = r'''(staged) => {
       }
       const inkB = Math.max(...L.map((x) => x.b)); if (staged && inkB > S.top + 1012) say('foot', el, `ink reaches ${(inkB - S.top).toFixed(0)} of 1080`);
       if (Math.max(...L.map((x) => x.r)) > S.right - (staged ? 90 : 14)) say('wide', el, 'runs into the right margin');
-      if (el.matches('.bands i,.run')) { const b = el.getBoundingClientRect(); if (Math.max(...L.map((x) => x.r)) > b.right - 6) say('spill', el, 'text runs out of its coloured block'); }
+      if (el.matches('.bands p')) { const b = el.getBoundingClientRect(); if (Math.max(...L.map((x) => x.r)) > b.right - 6) say('spill', el, 'text runs out of its coloured block'); }
       if (!staged && el.matches('td') && parseFloat(getComputedStyle(el).textIndent) < 0) say('edge', el, 'the label above it hangs off the margin');
       el._base = lines[0][0].base;
       el._ink = { t: Math.min(...L.map((x) => x.t)), b: inkB, l: Math.min(...L.map((x) => x.l)), r: Math.max(...L.map((x) => x.r)) };

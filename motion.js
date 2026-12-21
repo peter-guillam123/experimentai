@@ -27,8 +27,9 @@
   });
 
   /* Line breaks. No heading line ends on a small word (a, the, of), and no
-     paragraph ends with one word on its own: both are tied to a neighbour. */
-  const NB = '\u00a0';
+     paragraph ends with one word on its own: both are tied to a neighbour.
+     A hyphenated word (end-to-end) stays on one line. */
+  const NB = '\u00a0', JOIN = '\u2060';
   const texts = (el) => {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), out = [];
     while (w.nextNode()) out.push(w.currentNode);
@@ -38,6 +39,7 @@
     n.data = n.data.replace(/\b(a|an|the|of|to|in|on|at|and|or) (?=\S)/gi, '$1' + NB);
   }));
   document.querySelectorAll('.slide p, .slide q, .slide td, .slide dd, .slide blockquote').forEach((p) => {
+    texts(p).forEach((n) => { n.data = n.data.replace(/([a-z])-(?=[a-z])/gi, '$1-' + JOIN); });
     if (p.querySelector('q') || p.textContent.trim().split(/\s+/).length < 4) return;
     const last = texts(p).filter((n) => n.data.trim()).pop();
     if (last) last.data = last.data.replace(/ (\S+)\s*$/, NB + '$1');

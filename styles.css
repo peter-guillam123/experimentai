@@ -136,7 +136,8 @@ h3 { font: 700 46px/1.1 var(--display); letter-spacing: -0.005em; text-wrap: bal
 
 .opener .title { font: 700 168px/var(--lead) var(--display); letter-spacing: -0.02em; margin-top: auto; }
 .slide.opener .sell { margin: 44px 0 0; font-size: 50px; line-height: 1.22; max-width: 52ch; }
-.slide.opener .sell + .sell { margin-top: 30px; }
+.opener .cols { margin-top: 52px; }
+.opener .cols h3 { margin-bottom: 0; }
 
 /* 8 · Layouts --------------------------------------------------------- */
 .main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 48px; }

@@ -63,7 +63,7 @@ at them as well: it can't judge whether a slide is ugly.
 3. **Openers are one line.** All openers share one size, set by the longest
    ("Real learning in safety"). If a title won't fit, shorten it, or shrink all of them.
 4. **No stranded words.** No title line ends on a small word (a, the, of, to)
-   and no paragraph ends on one word. `motion.js` ties these together, so
+   and no paragraph ends on one word. Hyphenated words stay on one line. `motion.js` ties these together, so
    don't add `<br>` or `&nbsp;` by hand, except on the cover.
 5. **One left edge.** All text starts on the 96px margin. Coloured blocks may
    hang outside it so that the words inside still line up. Opening quote

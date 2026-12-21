@@ -206,9 +206,10 @@ td.ask { color: var(--accent); }
 mark { background: var(--tint); color: inherit; padding: .1em 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .notes { display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid var(--rule); padding-left: 64px; }
 .notes > div { flex: 1 1 auto; }
-.notes > div + div { border-top: 1px solid var(--rule); padding-top: 20px; }
+.notes > div + div { border-top: 1px solid var(--rule); padding-top: 18px; }
 .notes dt { font: 400 30px/1.4 var(--body); color: var(--accent); }
-.slide .notes dd { margin-top: 8px; font-size: 32px; line-height: 1.28; padding-bottom: 20px; }
+.slide .notes dd { margin-top: 6px; font-size: 32px; line-height: 1.28; padding-bottom: 18px; }
+.slide .notes > div:last-child dd { padding-bottom: 0; }
 
 /* A typed prompt. motion.js uncovers the letters one at a time; the words
    are all in place from the start, so no line moves. The marks and the

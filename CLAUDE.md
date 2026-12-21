@@ -61,7 +61,7 @@ at them as well: it can't judge whether a slide is ugly.
 2. **Letters never touch.** Headings use `--track`. Openers may go to
    -0.02em, nothing tighter.
 3. **Openers are one line.** All openers share one size, set by the longest
-   ("The three months"). If a title won't fit, shorten it, or shrink all of them.
+   ("Real learning in safety"). If a title won't fit, shorten it, or shrink all of them.
 4. **No stranded words.** No title line ends on a small word (a, the, of, to)
    and no paragraph ends on one word. `motion.js` ties these together, so
    don't add `<br>` or `&nbsp;` by hand, except on the cover.

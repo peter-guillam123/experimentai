@@ -1,8 +1,8 @@
 # Best practice for AI experimentation
 
 A deck for Guardian desks on trying AI tools for three months, on real work,
-without publishing what they make. It is a skeleton: two slides wait for
-examples from our own work.
+without publishing what they make. The closing slide and two slides for examples from our own work are parked
+for now (see `CLAUDE.md`).
 
 It also tests a new look, probably an alternative to the Guardian deck
 template rather than a replacement.

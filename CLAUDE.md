@@ -15,6 +15,10 @@ Design: Guardian (deck kit, third edition: the newspaper page)
   `peter-guillam123/experimentai`. A push to `main` deploys it. Both pages ask
   search engines not to list them. No card on the github.io index unless Chris
   asks.
+- Parked on 21 December 2026, "for now": the closing slide ("To begin, you
+  need") and the two example slides ("[Example: a whole job]", "[Example: the
+  same work, twice]"). Their markup is in commit `dd1e17f` of `index.html`.
+  The About link moved to the last slide.
 - The template that earlier decks use is untouched, and stays the default.
   Use this kit only when Chris asks for the newspaper look.
 

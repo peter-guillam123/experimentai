@@ -9,6 +9,9 @@ template rather than a replacement.
 
 ## Presenting it
 
+It is at https://peter-guillam123.github.io/experimentai/ and a push to `main`
+updates it.
+
 Arrow keys or space to move, R to go back to the start, C to change the
 colour scheme, G to show the grid, Cmd-P to save a PDF. The fonts load from
 Guardian servers, so it needs a network connection.

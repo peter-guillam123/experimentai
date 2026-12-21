@@ -10,7 +10,11 @@ bar for whether a graphic is useful.
 Voice: Chris's voice, plain and editorial, following the global house style
 Design: Guardian (deck kit, third edition: the newspaper page)
 
-- Not published. No GitHub repo yet. Ask before creating one.
+- Published, on Chris's say (21 December 2026):
+  https://peter-guillam123.github.io/experimentai/ from the public repo
+  `peter-guillam123/experimentai`. A push to `main` deploys it. Both pages ask
+  search engines not to list them. No card on the github.io index unless Chris
+  asks.
 - The template that earlier decks use is untouched, and stays the default.
   Use this kit only when Chris asks for the newspaper look.
 

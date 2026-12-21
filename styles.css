@@ -199,6 +199,31 @@ td.ask { color: var(--accent); }
 .field .prompt, .field q { color: var(--on-field); quotes: '“' '”'; }
 .field q { font: 400 36px/1.35 var(--body); }
 
+/* A prompt with the desk's questions beside it. Each marked phrase in the
+   prompt is repeated as the label of its note. */
+.marked { display: grid; grid-template-columns: 7fr 5fr; column-gap: 64px; flex: 1; min-height: 0; }
+.slide .marked .prompt { font-size: 40px; line-height: 1.4; }
+mark { background: var(--tint); color: inherit; padding: .1em 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.notes { display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid var(--rule); padding-left: 64px; }
+.notes > div { flex: 1 1 auto; }
+.notes > div + div { border-top: 1px solid var(--rule); padding-top: 20px; }
+.notes dt { font: 400 30px/1.4 var(--body); color: var(--accent); }
+.slide .notes dd { margin-top: 8px; font-size: 32px; line-height: 1.28; padding-bottom: 20px; }
+
+/* A typed prompt. motion.js uncovers the letters one at a time; the words
+   are all in place from the start, so no line moves. The marks and the
+   notes show when the typing ends. */
+.typing .todo { opacity: 0; }
+.typing mark { background-color: transparent; }
+.typing .notes { opacity: 0; }
+.typing .done.now::after { content: ''; position: absolute; width: 3px; height: 1.1em; margin: .14em 0 0 3px; background: var(--ink); animation: blink 1.05s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .staged mark { transition: background-color 500ms; }
+  .staged .notes { transition: opacity 500ms; }
+}
+.staged .typing mark, .staged .typing .notes { transition: none; }
+
 /* The record: the AI's own notes on the job */
 .record { display: grid; grid-template-columns: 1fr 1fr; gap: 44px 64px; }
 .record > div { border-top: 3px solid var(--accent); padding-top: 18px; }
@@ -246,6 +271,11 @@ html:not(.staged) .prompt u { text-decoration-thickness: 2px; text-underline-off
 html:not(.staged) .slot { min-height: 120px; }
 html:not(.staged) .bands { margin: 32px 0 0; gap: 8px; }
 html:not(.staged) .slide .bands p { font-size: clamp(16px, 4.8vw, 19px); line-height: 44px; padding: 0 12px; white-space: nowrap; }
+html:not(.staged) .marked { display: block; }
+html:not(.staged) .notes { display: block; border-left: 0; padding: 0; margin-top: 28px; }
+html:not(.staged) .notes > div + div { padding-top: 14px; }
+html:not(.staged) .notes dt { font-size: 18px; }
+html:not(.staged) .slide .notes dd { margin-top: 4px; padding-bottom: 14px; }
 html:not(.staged) .record > div { padding: 12px 0 20px; }
 html:not(.staged) .record dt { font-size: 16px; }
 html:not(.staged) .slot { padding: 20px; margin-top: 16px; }
@@ -265,4 +295,8 @@ html:not(.staged) .ledger.large h3, html:not(.staged) .ledger.plain h3 { font-si
 @media print {
   .bands p { animation: none !important; }
   .scheme-note { display: none; }
+  .typing .todo, .typing .notes { opacity: 1; }
+  .typing mark { background-color: var(--tint); }
+  .typing .done.now::after { display: none; }
+  .staged mark, .staged .notes { transition: none; }
 }

@@ -70,10 +70,18 @@
     <p class="sell">Ask for the entire project in one broad prompt. You aren’t going to trust it. You’re finding out what it can do, and where it falls down.</p>
   </section>
 
-  <section class="slide" data-section="The whole job" data-label="Start with one broad prompt">
-    <h2 class="hed">Start with one broad prompt</h2>
-    <div class="main">
-      <blockquote class="prompt huge">“Build an interactive visualisation of casualties in the war in Ukraine, from February 2022 to now, for Guardian readers. Find the best public sources, gather the figures, decide how to show them and write the words around them. Give me a working page I can open in a browser.”</blockquote>
+  <section class="slide" data-section="The whole job" data-label="Testing a broad prompt">
+    <h2 class="hed">Testing a broad prompt</h2>
+    <div class="main top">
+      <div class="marked">
+        <blockquote class="prompt typed">“Build an interactive visualisation of casualties in the war in Ukraine, from February 2022 to now, <mark>for Guardian readers</mark>. <mark>Find the best official sources</mark>, gather the figures, <mark>decide how to show them</mark> and write the words around them. <mark>Include a fact-checking and verification step</mark>. Also include a clear, concise description that breaks down how you created each element so I can check it. Give me a working page I can open in a browser.”</blockquote>
+        <dl class="notes">
+          <div><dt><mark>for Guardian readers</mark></dt><dd>How did the machine interpret this? Was it design, tone of voice or something else? And did it achieve that?</dd></div>
+          <div><dt><mark>Find the best official sources</mark></dt><dd>What does the model have access to? What choices did it make?</dd></div>
+          <div><dt><mark>decide how to show them</mark></dt><dd>What form did it choose, and what did it leave out? Would you have chosen it?</dd></div>
+          <div><dt><mark>Include a fact-checking and verification step</mark></dt><dd>What did it check, and against what? Would that be enough for us?</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 

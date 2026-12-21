@@ -44,7 +44,9 @@ Design: Guardian (deck kit, third edition: the newspaper page)
    side) beats any diagram of a process.
 6. Say a thing once. No slide that lists what later slides will say, and no
    recap. Openers carry the argument for their section in two sentences or so.
-7. Only the cover bands move. Slides arrive complete.
+7. Only the cover bands and a typed prompt move. Every other slide arrives
+   complete. The typed prompt is Chris's call (21 December 2026): it shows what
+   was entered, as the earlier decks did.
 8. The smallest type is 23px, in the running head. Body text is 32px or more
    on most slides.
 
@@ -95,6 +97,10 @@ all eleven colours, with 4.5:1 contrast for text on page, tint and field.
   Give every `td` a `data-col`, which phones use as its label.
 - `.bands` is the colour key on the cover. `.record` is a grid of labelled
   notes. `.prompt.huge` fills a slide with one prompt.
+- `.marked` sets a prompt beside `.notes` (a `dl`). Wrap a phrase of the
+  prompt in `<mark>` and repeat it as the `dt` of its note. Add `.typed` to
+  the prompt and it types itself when the slide arrives going forwards, then
+  shows the marks and notes. Phones, print and reduced motion get it complete.
 - `.slot` is a gap for a real example. Replace its contents with an `<img>`.
 - `data-section` puts a slide in the running head.
 - Phones, short windows and browsers without JavaScript get the deck as a
